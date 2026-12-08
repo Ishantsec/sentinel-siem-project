@@ -1,0 +1,5 @@
+// How many account-minutes would alert at each threshold. Expected: 297, 68, 46, 40, 8
+_GetWatchlist('fileaccess_sample')
+| extend T = todatetime(EventTime)
+| summarize Events = count() by SubjectUserName, Computer, Minute = bin(T, 1m)
+| summarize TotalMinutes = count(), Over100 = countif(Events >= 100), Over200 = countif(Events >= 200), Over300 = countif(Events >= 300), Over500 = countif(Events >= 500)

@@ -1,0 +1,6 @@
+// Compare threshold 100 and 200 per account and computer
+_GetWatchlist('fileaccess_sample')
+| extend T = todatetime(EventTime)
+| summarize Events = count() by SubjectUserName, Computer, Minute = bin(T, 1m)
+| summarize Minutes_100_to_199 = countif(Events >= 100 and Events < 200), Minutes_200_or_more = countif(Events >= 200) by SubjectUserName, Computer
+| order by Minutes_200_or_more desc

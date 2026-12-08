@@ -1,0 +1,6 @@
+// Minutes the rule would flag (threshold 200). Expected 46 rows
+_GetWatchlist('fileaccess_sample')
+| extend T = todatetime(EventTime)
+| summarize Events = count(), DifferentFiles = dcount(ObjectName) by SubjectUserName, Computer, Minute = bin(T, 1m)
+| where Events >= 200
+| order by Minute asc

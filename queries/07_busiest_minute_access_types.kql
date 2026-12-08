@@ -1,0 +1,7 @@
+// What kind of access happened in the busiest minute (20:33 UTC on 4 Oct 2022). Expected 7 rows totalling 684
+_GetWatchlist('fileaccess_sample')
+| extend T = todatetime(EventTime)
+| where T >= datetime(2022-10-04 20:33:00) and T < datetime(2022-10-04 20:34:00)
+| where SubjectUserName == "Administrator" and Computer == "FS2022.kustoworks.com"
+| summarize Events = count() by AccessMask
+| order by Events desc

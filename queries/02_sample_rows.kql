@@ -1,0 +1,3 @@
+// Look at 10 rows
+_GetWatchlist('fileaccess_sample')
+| take 10

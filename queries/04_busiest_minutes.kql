@@ -1,0 +1,6 @@
+// Top 20 busiest minutes per account and computer
+_GetWatchlist('fileaccess_sample')
+| extend T = todatetime(EventTime)
+| summarize Events = count(), DifferentFiles = dcount(ObjectName) by SubjectUserName, Computer, Minute = bin(T, 1m)
+| order by Events desc
+| take 20

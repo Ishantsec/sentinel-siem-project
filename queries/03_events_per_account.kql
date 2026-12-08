@@ -1,0 +1,5 @@
+// Events per account and computer. Expected 6 rows, top row 21405
+_GetWatchlist('fileaccess_sample')
+| extend EventTimeParsed = todatetime(EventTime)
+| summarize Events = count(), FirstSeen = min(EventTimeParsed), LastSeen = max(EventTimeParsed) by SubjectUserName, Computer
+| order by Events desc
